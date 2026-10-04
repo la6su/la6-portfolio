@@ -1748,9 +1748,12 @@ configuration are implemented. The S1–S9 release audit findings are closed;
 the latest recorded verification includes type-check, lint, formatting,
 103/103 unit tests, two byte-identical production builds, and e2e results of
 18 passed / 6 skipped / 0 failed. This session's `bun run build`,
-`bun run lint`, `bun run format:check`, and Compose config validation passed;
-a static route check mapped all 30 sitemap URLs to generated HTML files. No
-test suites were rerun.
+`bun run type-check:vue`, `bun run lint`, `bun run format:check`,
+`bun run check:stdlib`, `bun run test:unit` (103/103), and
+`bun run test:serial` (18 passed / 6 opt-in skipped) passed; the Playwright
+suite used the pinned Chromium 153 installed under `/tmp`. Compose config
+validation passed and a static route check mapped all 30 sitemap URLs to
+generated HTML files. The full production build passed with budgets unchanged.
 
 The project now includes a non-root NGINX image and Compose service for the
 existing reverse-proxy deployment shape. The image built locally and passed
@@ -1777,6 +1780,4 @@ is evidence of an app defect. Firefox/WebKit runtime coverage and natural
 hardware device-loss evidence remain open. Production ingress remains
 unverified: the last recorded DNS probe found no live records for
 `justlovejazz.dev`.
-
-Deployment still needs verification on the intended host.
 
