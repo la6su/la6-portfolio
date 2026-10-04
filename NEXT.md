@@ -1778,3 +1778,5 @@ hardware device-loss evidence remain open. Production ingress remains
 unverified: the last recorded DNS probe found no live records for
 `justlovejazz.dev`.
 
+Deployment still needs verification on the intended host.
+
