@@ -1763,6 +1763,7 @@ root filesystem. HTTP smoke checks passed for all 30 sitemap routes, EN/RU
 language markers, security/cache headers, gzip, `/healthz`, missing-asset 404,
 and the unknown-route fallback. The first smoke exposed a route/directory
 collision on `/works` and `/blog`; ordering `$uri.html` before `$uri/` fixed it.
+The isolated reverse proxy test passed. Production routing still needs verification.
 
 Physical-GPU Chromium evidence is now available. With Chromium 152 on the
 RTX 5090 (Blackwell), the production app requested a non-fallback NVIDIA
