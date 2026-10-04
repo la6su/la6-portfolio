@@ -1751,9 +1751,10 @@ the latest recorded verification includes type-check, lint, formatting,
 `bun run type-check:vue`, `bun run lint`, `bun run format:check`,
 `bun run check:stdlib`, `bun run test:unit` (103/103), and
 `bun run test:serial` (18 passed / 6 opt-in skipped) passed; the Playwright
-suite used the pinned Chromium 153 installed under `/tmp`. Compose config
-validation passed and a static route check mapped all 30 sitemap URLs to
-generated HTML files. The full production build passed with budgets unchanged.
+suite used pinned Chromium 153 installed under `/tmp`. A pinned Firefox 155
+run also passed 17 tests with 7 opt-in skips. Compose config validation passed
+and a static route check mapped all 30 sitemap URLs to generated HTML files.
+The full production build passed with budgets unchanged.
 
 The project now includes a non-root NGINX image and Compose service for the
 existing reverse-proxy deployment shape. The image built locally and passed
@@ -1773,11 +1774,15 @@ Works-route comparison on the same GPU confirmed Three's WebGL2 backend as
 scene composition and the runs had no errors. This is visual/runtime evidence,
 not pixel-identical output. The workstation also exposes an RTX 4060 Ti.
 
-Firefox app coverage remains unavailable: system Firefox 155 repeatedly timed
-out at Playwright's Juggler launch handshake, including with a fresh disposable
-profile. The CUA automation runtime also exited unexpectedly. Neither failure
-is evidence of an app defect. Firefox/WebKit runtime coverage and natural
-hardware device-loss evidence remain open. Production ingress remains
-unverified: the last recorded DNS probe found no live records for
-`justlovejazz.dev`.
+Firefox app coverage is now confirmed by the pinned Playwright Firefox 155
+run (17 passed / 7 opt-in skipped). The system Firefox executable had failed
+the Playwright Juggler handshake, but using Playwright's pinned browser resolved
+that environment mismatch. WebKit 26.6 installed, but Playwright could not
+launch it because the host lacks `libicu74`, `libxml2`, and `libflite1`;
+WebKit's 20 launch failures are environment failures, not app assertions. An
+attempt to use the matching official Playwright Docker image instead made no
+download progress for over four minutes and was stopped; no system packages
+were installed.
+Natural hardware device-loss evidence remains open. The CUA automation runtime
+also exited unexpectedly and was not needed for these Playwright checks.
 
